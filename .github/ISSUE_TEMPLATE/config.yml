@@ -1,0 +1,5 @@
+blank_issues_enabled: true
+contact_links:
+  - name: A problem in Kite CLI itself
+    url: https://github.com/zerodha/kite-cli/issues
+    about: If it also happens without `kpx`, Zerodha is the right place.
