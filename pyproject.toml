@@ -7,6 +7,8 @@ name = "kite-paper-exchange"
 version = "0.1.0.dev0"
 description = "A practice stock exchange for Kite CLI: replay real mornings, trade pretend money, score your technique against luck."
 readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
 requires-python = ">=3.11"
 dependencies = ["websockets>=13"]
 

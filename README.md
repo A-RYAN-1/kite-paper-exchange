@@ -8,6 +8,7 @@
 <p align="center">
   <a href="https://github.com/A-RYAN-1/kite-paper-exchange/actions/workflows/ci.yml"><img src="https://github.com/A-RYAN-1/kite-paper-exchange/actions/workflows/ci.yml/badge.svg" alt="CI status"></a>
   <img src="https://img.shields.io/badge/python-3.11%2B-3776AB" alt="Python 3.11 or newer">
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue" alt="MIT license"></a>
   <a href="CONTRIBUTING.md"><img src="https://img.shields.io/badge/techniques-wanted-2ea44f" alt="Techniques wanted"></a>
 </p>
 
@@ -182,6 +183,10 @@ No. It is an independent project. Kite and Zerodha are trademarks of their owner
 
 Techniques, fixes and questions are all welcome. Start with [CONTRIBUTING.md](CONTRIBUTING.md) or a
 [good first issue](https://github.com/A-RYAN-1/kite-paper-exchange/labels/good%20first%20issue).
+
+## License
+
+[MIT](LICENSE). Contributions come in under the same license.
 
 ## Before real money
 
