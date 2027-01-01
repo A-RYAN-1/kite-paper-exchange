@@ -1,0 +1,26 @@
+name: Technique idea
+description: A trading rule you would like to see tested. No code needed.
+labels: [technique]
+body:
+  - type: textarea
+    id: rule
+    attributes:
+      label: The rule
+      description: Numbered steps a person could follow with a chart. Say which stocks, when to enter, where the stop goes and when to get out.
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: Why it might work
+  - type: input
+    id: source
+    attributes:
+      label: Source
+      description: A paper, a book, a post, or your own idea.
+  - type: checkboxes
+    id: build
+    attributes:
+      label: Building it
+      options:
+        - label: I want to write this one myself.

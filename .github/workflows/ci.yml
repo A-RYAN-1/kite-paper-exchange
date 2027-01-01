@@ -1,0 +1,64 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  KITE_VERSION: 0.3.5
+
+jobs:
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { os: ubuntu-latest, python: "3.11", kite: x86_64-unknown-linux-musl.tar.gz }
+          - { os: ubuntu-latest, python: "3.14", kite: x86_64-unknown-linux-musl.tar.gz }
+          - { os: windows-latest, python: "3.13", kite: x86_64-pc-windows-msvc.zip }
+          - { os: macos-latest, python: "3.13", kite: aarch64-apple-darwin.tar.gz }
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 10
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: ${{ matrix.python }}
+      - run: pip install -e . pytest ruff
+      - name: Lint
+        run: ruff format --check . && ruff check .
+      - name: Install Kite CLI
+        env:
+          GH_TOKEN: ${{ github.token }}
+          FILE: kite-${{ env.KITE_VERSION }}-${{ matrix.kite }}
+        run: |
+          mkdir kite && cd kite
+          gh release download "v$KITE_VERSION" -R zerodha/kite-cli -p "$FILE" -p checksums.txt
+          grep " $FILE$" checksums.txt > wanted.txt
+          if command -v sha256sum > /dev/null; then sha256sum -c wanted.txt; else shasum -a 256 -c wanted.txt; fi
+          case "$FILE" in *.zip) unzip -q "$FILE" ;; *) tar xzf "$FILE" ;; esac
+          program=$(find "$PWD" -type f \( -name kite -o -name kite.exe \) | head -1)
+          if command -v cygpath > /dev/null; then program=$(cygpath -w "$program"); fi
+          echo "KPX_KITE=$program" >> "$GITHUB_ENV"
+      - run: pytest -q
+
+  # One name for branch protection to require.
+  ci:
+    if: always()
+    needs: test
+    runs-on: ubuntu-latest
+    steps:
+      - run: test "${{ needs.test.result }}" = success

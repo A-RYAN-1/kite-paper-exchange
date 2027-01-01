@@ -1,0 +1,27 @@
+name: Bug
+description: Something does not work, or a number looks wrong.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: Remove access tokens and account details from anything you paste.
+  - type: textarea
+    id: steps
+    attributes:
+      label: What did you run, and what happened?
+      description: The command and its full output.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What did you expect?
+    validations:
+      required: true
+  - type: input
+    id: system
+    attributes:
+      label: System
+      description: Operating system, Python version, and `kite --version` if Kite CLI is involved.
+    validations:
+      required: true

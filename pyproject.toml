@@ -17,8 +17,7 @@ kpx = "kite_paper_exchange.cli:main"
 dev = ["pytest>=8", "ruff>=0.8"]
 
 [tool.pytest.ini_options]
-testpaths = ["tests", "techniques"]
-addopts = "--import-mode=importlib"
+testpaths = ["tests"]
 
 [tool.ruff]
 line-length = 110
