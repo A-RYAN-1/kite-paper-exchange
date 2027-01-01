@@ -49,7 +49,7 @@ jobs:
           gh release download "v$KITE_VERSION" -R zerodha/kite-cli -p "$FILE" -p checksums.txt
           grep " $FILE$" checksums.txt > wanted.txt
           if command -v sha256sum > /dev/null; then sha256sum -c wanted.txt; else shasum -a 256 -c wanted.txt; fi
-          case "$FILE" in *.zip) unzip -q "$FILE" ;; *) tar xzf "$FILE" ;; esac
+          case "$FILE" in *.zip) python -m zipfile -e "$FILE" . ;; *) tar xzf "$FILE" ;; esac
           program=$(find "$PWD" -type f \( -name kite -o -name kite.exe \) | head -1)
           if command -v cygpath > /dev/null; then program=$(cygpath -w "$program"); fi
           echo "KPX_KITE=$program" >> "$GITHUB_ENV"
